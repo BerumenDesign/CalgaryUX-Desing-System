@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Calgary UX design system</title>
+  <!-- Fonts: Geologica (titles), Inter (text) and Caveat (handwriting) from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Geologica:wght@100..900&family=Inter:wght@100..900&display=swap">
+  <link rel="stylesheet" href="../css/index.css">
+  <style>
+    /* Gallery layout only. Nothing here is part of the design system. */
+    .gallery-section { padding-block: var(--space-xl); }
+    .gallery-section > h2 { font-size: var(--step-3); }
+    .gallery-note { color: var(--ink-soft); max-width: 60ch; }
+    .swatches { display: grid; gap: var(--space-s); grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); margin-top: var(--space-m); }
+    .swatch { background: #fff; color: #2B0F2C; border-radius: var(--radius-m); overflow: hidden; font-size: 0.8125rem; line-height: 1.35; }
+    .swatch-chip { height: 4.5rem; border-bottom: 1px solid rgb(43 15 44 / 0.12); }
+    .swatch-text { padding: var(--space-xs) var(--space-s) var(--space-s); }
+    .swatch-text b { display: block; font-size: 0.9375rem; }
+    .swatch-text code { font-size: 0.75rem; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: flex-start; margin-top: var(--space-m); }
+    .on-canvas { color: #fff; }
+    .scale-row { display: flex; align-items: baseline; gap: var(--space-m); margin-bottom: var(--space-xs); }
+    .scale-row code { min-width: 7rem; font-size: 0.8125rem; color: var(--on-inverse-soft); }
+    .space-bar { display: block; height: 1rem; background: var(--orchid); border-radius: 2px; }
+    .demo-grid { display: grid; gap: var(--space-m); margin-top: var(--space-m); }
+    .stack-demo { margin-top: var(--space-xl); }
+    .sticker-demo { width: 9rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="gallery-section">
+      <p class="eyebrow">Design system</p>
+      <h1>Calgary UX</h1>
+      <p class="lead">Tokens, type, tiles, buttons and brand assets. Everything on this page uses only the files in <code>css/</code>, <code>tokens/</code> and <code>assets/</code>.</p>
+    </header>
+
+    <section class="gallery-section" aria-labelledby="colour">
+      <h2 id="colour">Colour</h2>
+      <p class="gallery-note">The page canvas is aubergine with light text. Tiles and cards are light surfaces with dark text. Orchid and the gradient are decoration only: never put text on them. Contrast ratios are in <code>docs/colour-contrast.md</code>.</p>
+      <div class="swatches" id="swatches"></div>
+      <div class="row">
+        <div style="width:min(100%,22rem);height:4.5rem;border-radius:var(--radius-m);background:var(--brand-gradient)" role="img" aria-label="Brand gradient: magenta to orange"></div>
+        <p class="gallery-note" style="margin:0">Brand gradient <code>--brand-gradient</code>, decoration only.</p>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="type">
+      <h2 id="type">Type</h2>
+      <p class="gallery-note">Geologica for titles, Inter for text, Caveat for short handwritten labels.</p>
+      <div style="margin-top:var(--space-m)">
+        <h1 style="margin-bottom:var(--space-s)">Meet UX people.</h1>
+        <h2 style="margin-bottom:var(--space-s)">Learn together.</h2>
+        <h3>Design your community</h3>
+        <p class="lead">A lead paragraph sits under a heading, a little larger than body text.</p>
+        <p>Body text is Inter at 17px with a 64 character line length. Calgary UX is a volunteer-led community for learning UX design and meeting the people who practise it.</p>
+        <p class="muted small">Small, muted text for notes and captions.</p>
+        <p class="tile-eyebrow" style="color:#f3c6e6">A handwritten label</p>
+      </div>
+      <div style="margin-top:var(--space-l)" id="scale"></div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="space">
+      <h2 id="space">Space</h2>
+      <div id="space-scale" style="margin-top:var(--space-m)"></div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="buttons">
+      <h2 id="buttons">Buttons and links</h2>
+      <div class="row">
+        <a class="btn" href="#buttons">Primary</a>
+        <a class="btn btn--light" href="#buttons">Light</a>
+        <a class="btn btn--ghost" href="#buttons">Ghost</a>
+        <button class="btn" disabled>Disabled</button>
+        <a class="arrow-link" href="#buttons">Arrow link</a>
+        <a class="ext" href="#buttons">External link</a>
+        <span class="eyebrow">Eyebrow</span>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="tiles">
+      <h2 id="tiles">Tiles</h2>
+      <p class="gallery-note">Flat, softly rounded cards. They cycle cream, yellow, pink, blue in the order they appear. Add <code>tile--dark</code> for plum and <code>tile--dashed</code> for an outline.</p>
+      <div class="bento-2x2" style="margin-top:var(--space-m)">
+        <article class="tile"><h3 class="tile-title">Cream tile</h3><p class="muted">The default fill.</p></article>
+        <article class="tile"><h3 class="tile-title">Yellow tile</h3><p class="muted">Second in a group.</p></article>
+        <article class="tile"><h3 class="tile-title">Pink tile</h3><p class="muted">Third in a group.</p></article>
+        <article class="tile"><h3 class="tile-title">Blue tile</h3><p class="muted">Fourth in a group.</p></article>
+        <article class="tile tile--dark"><h3 class="tile-title">Dark tile</h3><p class="muted">Plum, with light text.</p></article>
+        <article class="tile tile--dashed"><h3 class="tile-title">Dashed tile</h3><p class="muted">Transparent, sits on the canvas.</p></article>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="styles">
+      <h2 id="styles">Notebook, Tape and Post-it</h2>
+      <p class="gallery-note">Three tile styles. <code>tile--notebook</code> has a perforated binding edge, <code>tile--tape</code> has a strip of tape across the top, <code>tile--postit</code> is a tilted sticky note.</p>
+      <div class="bento-2x2" style="margin-top:var(--space-l)">
+        <article class="tile tile--notebook"><p class="tile-eyebrow">Notebook</p><h3 class="tile-title">Perforated top edge</h3><p class="muted">A notepad page. Not for tiles that are links.</p></article>
+        <article class="tile tile--notebook"><span class="topic-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h3 class="tile-title">With an icon badge</h3><p class="muted">A round ink badge, icon cut out in the tile colour.</p></article>
+        <article class="tile tile--tape" style="padding-top:calc(var(--tile-pad) + 1rem)"><p class="tile-eyebrow">Tape</p><h3 class="tile-title">Taped to the page</h3><p class="muted">Tilt and position with <code>--tape-tilt</code> and <code>--tape-x</code>.</p></article>
+        <article class="tile tile--postit"><p class="tile-eyebrow">Post-it</p><h3 class="tile-title">A sticky note</h3><p class="muted">Each note tilts a little differently.</p></article>
+      </div>
+    </section>
+
+    <section class="gallery-section stack-demo" aria-labelledby="polaroid">
+      <h2 id="polaroid">Polaroid</h2>
+      <p class="gallery-note">A photo in an instant-print frame, cropped square. One alone, or three in a stack (the first sits on top). These use placeholder pictures.</p>
+      <div class="row" style="gap:var(--space-xl)">
+        <figure class="polaroid" style="--polaroid-tilt:-3deg"><img alt="" width="300" height="300" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23cd187b'/%3E%3Cstop offset='1' stop-color='%23e15b2f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='300' fill='url(%23g)'/%3E%3C/svg%3E"></figure>
+        <div class="polaroid-stack">
+          <figure class="polaroid" style="--polaroid-tilt:2deg"><img alt="" width="300" height="300" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%239bc7dc'/%3E%3C/svg%3E"></figure>
+          <figure class="polaroid" style="--polaroid-tilt:-4deg"><img alt="" width="300" height="300" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23f2d477'/%3E%3C/svg%3E"></figure>
+          <figure class="polaroid" style="--polaroid-tilt:4deg"><img alt="" width="300" height="300" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%23ff9ecb'/%3E%3C/svg%3E"></figure>
+        </div>
+        <img class="sticker sticker-demo" src="../assets/decor/maple-sticker.webp" width="433" height="446" alt="">
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="notch">
+      <h2 id="notch">Notch panel</h2>
+      <p class="gallery-note">The signature shape: a flat panel with halftone dots. From 1100px wide the bottom right corner is cut away for the buttons (<code>notch--cut</code>). Tones: pink (default), yellow, blue, cream.</p>
+      <div class="demo-grid">
+        <div class="notch notch--cut">
+          <div class="notch-panel"><div class="notch-text"><span class="eyebrow">Pink</span><h1>Come learn and meet people</h1><p class="lead">Talks, hands-on sessions and a chance to meet people in your field.</p></div></div>
+          <div class="notch-actions"><div class="btn-row is-wide"><a class="btn" href="#notch">Join on Meetup</a><a class="btn btn--ghost" href="#notch">See events</a></div></div>
+        </div>
+        <div class="notch notch--yellow"><div class="notch-panel"><div class="notch-text"><span class="eyebrow">Yellow</span><h1>Volunteer with us</h1></div></div></div>
+        <div class="notch notch--blue"><div class="notch-panel"><div class="notch-text"><span class="eyebrow">Blue</span><h1>Partnerships</h1></div></div></div>
+        <div class="notch notch--cream"><div class="notch-panel"><div class="notch-text"><span class="eyebrow">Cream</span><h1>About</h1></div></div></div>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="callout">
+      <h2 id="callout">Callout</h2>
+      <div class="callout" style="margin-top:var(--space-m)"><p>A callout is a quiet, light box for a short note.</p></div>
+      <div class="callout callout--strong" style="margin-top:var(--space-m)"><p>The strong version uses the yellow fill.</p></div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="assets">
+      <h2 id="assets">Brand assets</h2>
+      <div class="row" style="gap:var(--space-xl); align-items:center">
+        <figure style="margin:0"><img src="../assets/brand/calgary-ux-mark.svg" width="96" height="96" alt="Calgary UX mark" style="background:#000;border-radius:var(--radius-m)"><figcaption class="small">assets/brand/calgary-ux-mark.svg</figcaption></figure>
+        <figure style="margin:0"><img src="../assets/brand/calgary-ux-logo-white.svg" width="200" alt="Calgary UX wordmark, white" style="background:#000;padding:1rem;border-radius:var(--radius-m)"><figcaption class="small">assets/brand/calgary-ux-logo-white.svg</figcaption></figure>
+        <figure style="margin:0"><img src="../assets/decor/tape.webp" width="144" alt="" ><figcaption class="small">assets/decor/tape.webp</figcaption></figure>
+        <figure style="margin:0"><img src="../assets/decor/ux-camp-logo.webp" width="88" height="100" alt="UX Camp logo"><figcaption class="small">assets/decor/ux-camp-logo.webp</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Fills in values from the live CSS variables, so the page can never drift from the tokens.
+    const css = getComputedStyle(document.documentElement);
+    const v = (name) => css.getPropertyValue(name).trim();
+    const colours = [
+      ['ink', 'Text on light surfaces'], ['ink-soft', 'Secondary text'], ['paper', 'White'], ['surface', 'Neutral tile'],
+      ['accent', 'Primary buttons'], ['accent-hover', 'Button hover'], ['accent-strong', 'Eyebrows, links'], ['plum', 'Featured tiles'],
+      ['inverse', 'Page canvas'], ['on-inverse-soft', 'Secondary text on dark'], ['fill-cream', 'Tile cream'], ['fill-yellow', 'Tile yellow'],
+      ['fill-pink', 'Tile pink'], ['fill-blue', 'Tile blue'], ['orchid', 'Decoration only'], ['error', 'Form errors']
+    ];
+    document.getElementById('swatches').innerHTML = colours.map(([n, use]) =>
+      `<div class="swatch"><div class="swatch-chip" style="background:var(--${n})"></div><div class="swatch-text"><b>${n}</b><code>${v('--' + n)}</code><br>${use}</div></div>`).join('');
+    document.getElementById('scale').innerHTML = ['5', '4', '3', '2', '1', '0', '-1'].map((s) =>
+      `<div class="scale-row"><code>--step-${s}</code><span style="font-family:var(--font-display);font-weight:800;letter-spacing:-0.04em;font-size:var(--step-${s});line-height:1">Calgary UX</span></div>`).join('');
+    document.getElementById('space-scale').innerHTML = ['2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', 'section'].map((s) =>
+      `<div class="scale-row"><code>--space-${s}</code><span class="space-bar" style="width:var(--space-${s})"></span><span class="small">${v('--space-' + s)}</span></div>`).join('');
+  </script>
+</body>
+</html>

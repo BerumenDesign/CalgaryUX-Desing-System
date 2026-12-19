@@ -1,0 +1,377 @@
+/*
+  Calgary UX components: buttons, bento grid, tiles (Notebook, Tape, Post-it, dark, dashed),
+  polaroid and polaroid stack, callout and the notch panel. Plain CSS classes: no framework.
+  Needs tokens/tokens.css and css/base.css first (css/index.css imports all three).
+  Image URLs are relative to this folder, so the assets/ folder must stay beside css/.
+*/
+/* ---------- Buttons and links ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+  min-height: 48px; padding: 0.6em 1.5em;
+  border: 2px solid transparent; border-radius: 999px;
+  background: var(--accent); color: #fff;
+  font: inherit; font-weight: 500; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--accent-hover); color: #fff; text-decoration: none; }
+.btn:active { transform: scale(0.97); }
+/* Secondary action: a dotted outline, no fill. It takes the surrounding text colour. */
+.btn--ghost { background: transparent; color: var(--ink); border: 2px dotted currentColor; }
+.btn--ghost:hover { background: rgb(255 255 255 / 0.12); color: var(--ink); }
+:is(.tile, .callout, .event-card):not(.tile--dark) .btn--ghost:hover { background: rgb(43 15 44 / 0.08); }
+.btn--light { background: var(--fill-yellow); color: var(--ink-on-light); }
+.btn--light:hover { background: #ffe58a; color: var(--ink-on-light); }
+.btn[disabled] { background: #6e6e73; border-color: #6e6e73; cursor: not-allowed; transform: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
+
+.arrow-link { font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3em; }
+/* Arrows are Iconoir icons (MIT, iconoir.com; assets/icons) drawn as a mask so they take the text colour. */
+.arrow-link::after,
+.ext::after {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat;
+  mask: var(--icon-arrow) center / contain no-repeat;
+  transition: transform var(--fast) var(--ease);
+}
+.arrow-link { --icon-arrow: url('../assets/icons/arrow-right.svg'); }
+.ext { --icon-arrow: url('../assets/icons/arrow-up-right.svg'); }
+.ext::after { width: 1em; height: 1em; margin-left: 0.2em; }
+.arrow-link:hover { text-decoration: underline; }
+/* The arrow leans the way the link goes: forward for pages, up and out for other sites. */
+.arrow-link:hover::after, a.tile:hover .arrow-link::after { transform: translateX(0.2em); }
+.ext:hover::after, .arrow-link.ext:hover::after { transform: translate(0.12em, -0.12em); }
+
+/* ---------- Bento ----------
+   6 columns on desktop, 2 on tablet, 1 on phones.
+   Desktop: s = 2 columns, m = 3, l = 4, full = 6, tall = 2 rows.
+   Tablet: s = 1; m, l, full and lead = 2. Dense flow fills gaps. */
+.bento { display: grid; gap: var(--grid-gap); grid-template-columns: 1fr; grid-auto-flow: row dense; }
+@media (min-width: 48rem) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile--m, .tile--l, .tile--full, .tile--lead { grid-column: span 2; }
+}
+@media (min-width: 64rem) {
+  .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tile--s, .tile--lead { grid-column: span 2; }
+  .tile--m { grid-column: span 3; }
+  .tile--l { grid-column: span 4; }
+  .tile--full { grid-column: span 6; }
+  .tile--tall { grid-row: span 2; }
+}
+
+.tile {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border-radius: var(--radius-tile);
+  padding: var(--tile-pad);
+}
+.tile { max-width: none; }
+a.tile { text-decoration: none; color: var(--ink); }
+.bento-cell { min-width: 0; }
+
+/* Two-by-two bento: equal tiles in two columns from 640px, one column on
+   phones, with equal row heights. Use plain .tile children (no
+   .tile--m etc., which span the 6-column .bento grid). */
+.bento-2x2 { display: grid; gap: var(--grid-gap); grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .bento-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; } }
+.tile > p, .tile li { max-width: none; }
+.tile-foot { margin-top: auto; padding-top: var(--space-m); }
+.tile-foot > :last-child { margin-bottom: 0; }
+/* Tile eyebrows are handwritten, as if jotted on the note. Caveat runs small, so it is set larger than body text. */
+.tile-eyebrow { font-family: var(--font-hand); font-size: 1.625rem; font-weight: 700; line-height: 1.1; color: var(--accent-strong); margin: 0 0 var(--space-xs); }
+/* A round ink badge with the icon cut out in the tile's own colour (ink on any fill is 9:1 or better). */
+.topic-icon {
+  align-self: flex-start; display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-s);
+  border-radius: 50%; background: #2B0F2C; color: var(--tile-bg, var(--fill-cream));
+}
+/* UX Camp's own hexagon logo stands in for an icon badge. */
+.camp-logo { align-self: flex-start; width: auto; height: 3.5rem; margin-bottom: var(--space-s); }
+.tile-heading { font-size: var(--step-2); }
+.tile-title { font-size: var(--step-1); margin-bottom: var(--space-xs); }
+/* Type-only tiles: the title and text sit at the bottom, like a card caption. */
+.bento-2x2 > .tile, .learn > .tile { justify-content: flex-end; min-height: 14rem; }
+.tile-note { padding-left: var(--space-s); border-left: 3px solid currentColor; color: var(--ink-soft); }
+.tile ul:not([class]) { padding-left: 1.1em; }
+
+.tile--dark { background: var(--inverse); color: #fff; }
+.tile--dark .tile-eyebrow, .tile--dark .muted, .tile--dark .lead { color: var(--on-inverse-soft); }
+.tile--dark :focus-visible { outline-color: #fff; }
+
+/* Tiles are flat, softly rounded cards with no outline or shadow. They cycle through four fills;
+   the dark tile stays plum. Linked tiles dim a little on hover. All text on the fills uses --ink,
+   so contrast stays above 4.5:1 (see docs/accessibility.md). */
+:is(.tile, .callout, .event-card, .prose-cell) { border-radius: var(--radius-tile); }
+.tile { background: var(--tile-bg, var(--fill-cream)); }
+.tile:nth-child(4n+2) { --tile-bg: var(--fill-yellow); }
+.tile:nth-child(4n+3) { --tile-bg: var(--fill-pink); }
+.tile:nth-child(4n+4) { --tile-bg: var(--fill-blue); }
+/* On the coloured fills, eyebrows and secondary text take darker ink so every pairing clears AA. */
+.tile:not(.tile--dark, .tile--dashed) { --accent-strong: #2B0F2C; --ink-soft: #46304a; }
+.tile--dark { background: var(--plum); }
+.tile--dashed { border: 2px dotted currentColor; background: transparent; }
+a.tile:hover { background: var(--tile-bg, var(--fill-cream)); filter: brightness(0.95); }
+
+/* Notebook tile: a notepad page with a perforated binding edge along the top (from the
+   organizers' note.svg). The slots are cut with a mask on the ::before layer, so the
+   tile keeps its fill colour and the page behind shows through them. The strip is one
+   25 x 15 image (a tooth between two half slots) repeated across the top; `space`
+   keeps a tooth flush at each end and spreads any spare width between the slots. 8px
+   caps cover the end teeth's rounded corners and make the outer corners square. The
+   solid body starts at 14px, the slot depth. Because the mask sits on ::before and not
+   on the tile, children (links, focus rings) are not clipped. Use on tiles that are
+   not themselves links. */
+.tile--notebook {
+  --notebook-slot: 14px;
+  position: relative;
+  isolation: isolate;
+  background: none;
+  padding-top: calc(var(--tile-pad) + var(--notebook-slot));
+}
+.tile--notebook::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tile-bg, var(--fill-cream));
+  border-radius: 0 0 var(--radius-tile) var(--radius-tile); /* square top corners, as in the SVG */
+  -webkit-mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='15' viewBox='0 0 25 15' preserveAspectRatio='none'%3E%3Cpath d='M0 15V14C2.21 14 4 12.21 4 10V4C4 1.79 5.79 0 8 0H17C19.21 0 21 1.79 21 4V10C21 12.21 22.79 14 25 14V15Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='15' viewBox='0 0 25 15' preserveAspectRatio='none'%3E%3Cpath d='M0 15V14C2.21 14 4 12.21 4 10V4C4 1.79 5.79 0 8 0H17C19.21 0 21 1.79 21 4V10C21 12.21 22.79 14 25 14V15Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  -webkit-mask-position: 0 0, 100% 0, 0 0, 0 var(--notebook-slot);
+  mask-position: 0 0, 100% 0, 0 0, 0 var(--notebook-slot);
+  -webkit-mask-size: 8px 15px, 8px 15px, 25px 15px, 100% calc(100% - var(--notebook-slot));
+  mask-size: 8px 15px, 8px 15px, 25px 15px, 100% calc(100% - var(--notebook-slot));
+  -webkit-mask-repeat: no-repeat, no-repeat, space no-repeat, no-repeat;
+  mask-repeat: no-repeat, no-repeat, space no-repeat, no-repeat;
+}
+
+/* Tape tile: a strip of tape across the top edge, as if the tile were taped to the page.
+   The tape is a photo cut-out (assets/decor/tape.webp), drawn on ::after so it can
+   overhang the tile. It is decorative, so it has no alt text and ignores pointer events.
+   Move it with --tape-x (sideways) and --tape-tilt; --tape-top sets how far it overhangs.
+   Keep the tile's top padding above the tape's lower edge (about 30px) so it never covers text. */
+.tile--tape {
+  --tape-w: 7.5rem;
+  --tape-tilt: -2deg;
+  --tape-x: 0px;
+  --tape-top: -0.8rem;
+}
+.tile--tape::after {
+  content: "";
+  position: absolute;
+  top: var(--tape-top);
+  left: calc(50% - var(--tape-w) / 2 + var(--tape-x));
+  width: var(--tape-w);
+  aspect-ratio: 360 / 129;
+  background: url("../assets/decor/tape.webp") center / 100% 100% no-repeat;
+  transform: rotate(var(--tape-tilt));
+  pointer-events: none;
+}
+
+/* Post-it tile: a sticky note. The paper is the ::before layer (square corners, a slightly
+   darker adhesive strip along the top, a soft drop shadow) and the lifted-corner shadow is
+   the ::after layer behind it. The whole tile is tilted a little, so text turns with it. Each
+   note tilts differently (--postit-tilt). It keeps the tile's fill (--tile-bg), so it works with
+   every colour. Ink on the strip stays above 11:1 on yellow, blue and pink. */
+.tile--postit {
+  --postit-tilt: -1.5deg;
+  isolation: isolate;
+  background: none;
+  border-radius: 2px;
+  transform: rotate(var(--postit-tilt));
+}
+.tile--postit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 2px;
+  background-color: var(--tile-bg, var(--fill-cream));
+  background-image: linear-gradient(rgb(43 15 44 / 0.08), rgb(43 15 44 / 0) 2.25rem);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.14), 0 12px 16px -10px rgb(0 0 0 / 0.5);
+}
+/* A dark note keeps its plum paper (the light fills come from --tile-bg). */
+.tile--postit.tile--dark::before { background-color: var(--plum); }
+.tile--postit::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: 6%;
+  width: 55%;
+  bottom: 8px;
+  height: 28px;
+  box-shadow: 0 16px 14px -6px rgb(0 0 0 / 0.5);
+  transform: rotate(-2.5deg);
+}
+.tile--postit:nth-child(3n+1) { --postit-tilt: -1.5deg; }
+.tile--postit:nth-child(3n+2) { --postit-tilt: 1deg; }
+.tile--postit:nth-child(3n+3) { --postit-tilt: -0.6deg; }
+
+/* Polaroid: a photo in an instant-print frame (square picture, thick bottom border), tilted a little
+   and lifted off the page with a soft shadow. Put an <img> inside a <figure class="polaroid">. The photo is
+   cropped square from the middle (--polaroid-focus moves the crop sideways). Adjust the tilt with --polaroid-tilt. */
+.polaroid {
+  --polaroid-tilt: 3deg;
+  --polaroid-focus: 55%;
+  margin: 0;
+  width: var(--polaroid-w, min(100%, 14rem));
+  padding: 0.75rem 0.75rem 3rem;
+  background: #fffdf7;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 14px 26px -8px rgb(0 0 0 / 0.5);
+  transform: rotate(var(--polaroid-tilt));
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: var(--polaroid-focus) 50%;
+  background: #e8dfcd;
+  box-shadow: inset 0 0 0 1px rgb(43 15 44 / 0.12), inset 0 2px 6px rgb(43 15 44 / 0.18);
+}
+/* Polaroid stack: three snapshots laid out in a row, overlapping like prints dropped on a table. The first
+   one in the markup sits in the middle and on top; the others peek out from behind it, left and right.
+   Sizes and offsets are percentages of the stack, which keeps its proportions at every width. */
+.polaroid-stack { position: relative; width: min(100%, 24rem); aspect-ratio: 24 / 15.25; }
+.polaroid-stack .polaroid { --polaroid-w: 43.75%; position: absolute; padding-bottom: 2.75rem; }
+.polaroid-stack .polaroid:nth-child(1) { top: 0; left: 28%; z-index: 3; }
+.polaroid-stack .polaroid:nth-child(2) { top: 8%; left: 0; z-index: 1; }
+.polaroid-stack .polaroid:nth-child(3) { top: 16%; left: 56%; z-index: 2; }
+/* A single snapshot is shown larger and centred in the stack, since there are no others to fill the space. */
+.polaroid-stack:has(> .polaroid:only-child) { aspect-ratio: auto; display: flex; justify-content: center; }
+.polaroid-stack .polaroid:only-child { --polaroid-w: min(16rem, 80%); position: relative; top: auto; left: auto; padding-bottom: 3rem; }
+/* In a notch panel the stack sits above the text on small screens, its bottom edge resting on the panel, and
+   hangs over the top right corner on wide ones (the panel is clipped there, so the stack lives outside it).
+   It never covers the buttons: the panel gets a minimum height that leaves room above the notch. */
+.notch-media { display: flex; justify-content: center; margin-top: var(--g); }
+@media (max-width: 1099.98px) {
+  .notch--media { display: flex; flex-direction: column; }
+  .notch--media .notch-media { order: -1; position: relative; z-index: 1; margin: 0 0 -1.25rem; }
+  .notch--media .notch-text { padding-top: calc(var(--space-l) + 1.25rem); }
+}
+@media (min-width: 40rem) and (max-width: 1099.98px) {
+  .notch--media .notch-text { padding-top: calc(var(--space-xl) + 1.25rem); }
+}
+@media (min-width: 1100px) {
+  .notch--media .notch-panel { min-height: 20rem; }
+  .notch--media .notch-media {
+    --stack-w: clamp(24rem, calc(24rem + 48vw - 528px), 30rem); /* 24rem at 1100px wide, growing to 30rem at 1300px */
+    position: absolute; top: -1.75rem; right: 6%; width: var(--stack-w); margin: 0; z-index: 1;
+  }
+  /* On wide screens the stack grows to fill the space beside the text. */
+  .notch--media .polaroid-stack { width: 100%; }
+  /* A lone snapshot sits against the right edge of the stack, so it stays clear of long headlines. */
+  .notch--media .polaroid-stack:has(> .polaroid:only-child) { justify-content: flex-end; }
+}
+/* A lone snapshot is larger on wide screens, to fill the space beside the text. The panel is tall enough
+   to keep it clear of the buttons, and the text stops about 1rem short of the snapshot's left edge (it sits 6% in
+   from the right; the text padding supplies the rest). */
+@media (min-width: 1100px) {
+  /* 20rem at 1300px wide, growing to 23rem at 1600px. The panel is that tall plus the snapshot's overhang and the buttons. */
+  .notch--media:has(.polaroid:only-child) { --single-w: clamp(20rem, calc(20rem + 16vw - 208px), 23rem); }
+  .notch--media .polaroid-stack .polaroid:only-child { --polaroid-w: var(--single-w); }
+  .notch--media:has(.polaroid:only-child) .notch-panel { min-height: calc(var(--single-w) + 5.75rem); }
+  .notch--media:has(.polaroid:only-child) .notch-text { max-width: calc(94% - var(--single-w) + 2rem); }
+}
+
+.callout { background: var(--fill-cream); border-radius: var(--radius-tile); padding: var(--space-m) var(--space-l); }
+.callout > :last-child { margin-bottom: 0; }
+.callout--strong { background: var(--fill-yellow); }
+
+@media (forced-colors: active) {
+  body { background-image: none; }
+  .tile, .callout { border: 1px solid CanvasText; }
+  .tile--notebook { padding-top: var(--tile-pad); }
+  .tile--notebook::before { -webkit-mask: none; mask: none; }
+}
+
+/* ---------- Notch panel (the signature shape) ----------
+   A flat panel with halftone dots; with .notch--cut its bottom right corner is cut away for the actions.
+   One gap (--g) and one radius (--R, the tile radius) rule it. The notch's inside corner has radius R + g, so it
+   runs parallel to the first button's corner (radius R, inset g). The panel is a single clip-path shape(), so
+   its height follows its content. Dark ink on every tone is 9:1 or better; the dots fade out behind the text. */
+.notch {
+  --R: var(--radius-tile); --g: 16px; --bw: 50%; --bh: calc(56px + var(--g));
+  --tone: var(--fill-pink); --dots: rgb(205 24 123 / 0.42);
+  position: relative;
+}
+.notch--yellow { --tone: var(--fill-yellow); --dots: rgb(196 130 0 / 0.38); }
+.notch--blue { --tone: var(--fill-blue); --dots: rgb(20 110 160 / 0.36); }
+.notch--cream { --tone: var(--fill-cream); --dots: rgb(205 24 123 / 0.28); }
+.notch-panel {
+  --ink: #2B0F2C; --ink-soft: #46304a; --accent-strong: #2B0F2C; --line: rgb(43 15 44 / 0.25);
+  color: var(--ink);
+  border-radius: var(--R);
+  background:
+    linear-gradient(90deg, var(--tone) 35%, transparent 85%),
+    radial-gradient(circle, var(--dots) 30%, transparent 32%) 0 0 / 14px 14px,
+    var(--tone);
+}
+.notch-text { padding: var(--space-l) var(--space-m); }
+@media (min-width: 40rem) { .notch-text { padding: var(--space-xl) var(--tile-pad); } }
+.notch-panel .eyebrow { border-color: currentColor; color: var(--ink); }
+.notch-panel h1 { color: var(--ink); }
+.notch-panel .lead { color: var(--ink-soft); max-width: 36ch; margin-bottom: 0; }
+.notch--lg h1 { font-size: clamp(2rem, 1.2rem + 4.9vw, 6rem); letter-spacing: -0.045em; }
+.notch--lg h1 .line { display: block; }
+.notch-actions { margin-top: var(--g); }
+.notch-actions .btn-row { display: grid; grid-template-columns: 1fr; gap: var(--g); }
+.notch-actions .btn-row.is-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.notch-actions .btn { min-height: 56px; border-radius: var(--R); white-space: nowrap; }
+.notch-actions ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }
+.notch-actions li { margin: 0; }
+.notch-actions li .btn { width: 100%; }
+
+@media (min-width: 1100px) {
+  @supports (clip-path: shape(from 0 0, hline to 10px, arc to 20px 10px of 10px cw, close)) {
+    .notch--cut .notch-panel {
+      padding-bottom: var(--bh);
+      --Rf: calc(var(--R) + var(--g));
+      clip-path: shape(
+        from 0 var(--R),
+        arc to var(--R) 0 of var(--R) cw,
+        hline to calc(100% - var(--R)),
+        arc to 100% var(--R) of var(--R) cw,
+        vline to calc(100% - var(--bh) - var(--R)),
+        arc to calc(100% - var(--R)) calc(100% - var(--bh)) of var(--R) cw,
+        hline to calc(100% - var(--bw) + var(--Rf)),
+        arc to calc(100% - var(--bw)) calc(100% - var(--bh) + var(--Rf)) of var(--Rf) ccw,
+        vline to calc(100% - var(--R)),
+        arc to calc(100% - var(--bw) - var(--R)) 100% of var(--R) cw,
+        hline to var(--R),
+        arc to 0 calc(100% - var(--R)) of var(--R) cw,
+        close
+      );
+    }
+    .notch--cut .notch-actions {
+      position: absolute; right: 0; bottom: 0; width: var(--bw); height: var(--bh); margin: 0;
+      padding-left: var(--g); display: flex; align-items: flex-end;
+    }
+    .notch--cut .notch-actions .btn-row,
+    .notch--cut .notch-actions ul { width: 100%; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); grid-auto-flow: column; }
+  }
+}
+
+/* ---------- Sticker ----------
+   A die-cut sticker (for example assets/decor/maple-sticker.webp: a transparent cut-out with its own white border),
+   tilted and lifted off the page with a soft shadow. Decorative: give the <img> empty alt text. Size it with `width`;
+   adjust the tilt with --sticker-tilt. */
+.sticker {
+  --sticker-tilt: -8deg;
+  display: block;
+  height: auto;
+  transform: rotate(var(--sticker-tilt));
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3)) drop-shadow(0 10px 12px rgb(0 0 0 / 0.35));
+  pointer-events: none;
+}
