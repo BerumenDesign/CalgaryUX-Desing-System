@@ -55,6 +55,10 @@
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile--m, .tile--l, .tile--full, .tile--lead { grid-column: span 2; }
 }
+/* In two columns a lone last small tile would leave an empty slot beside it, so it spans both. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .bento > .tile--s:nth-child(odd):not(:has(~ .tile--s)) { grid-column: span 2; }
+}
 @media (min-width: 64rem) {
   .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .tile--s, .tile--lead { grid-column: span 2; }
