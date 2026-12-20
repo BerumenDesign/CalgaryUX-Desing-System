@@ -313,6 +313,13 @@ a.tile:hover { background: var(--tile-bg, var(--fill-cream)); filter: brightness
 .notch--yellow { --tone: var(--fill-yellow); --dots: rgb(196 130 0 / 0.38); }
 .notch--blue { --tone: var(--fill-blue); --dots: rgb(20 110 160 / 0.36); }
 .notch--cream { --tone: var(--fill-cream); --dots: rgb(205 24 123 / 0.28); }
+/* On narrow screens the text runs nearly edge to edge, so the dots are quieter and fade out sooner. */
+@media (max-width: 47.99rem) {
+  .notch { --dots: rgb(205 24 123 / 0.3); }
+  .notch--yellow { --dots: rgb(196 130 0 / 0.28); }
+  .notch--blue { --dots: rgb(20 110 160 / 0.26); }
+  .notch--cream { --dots: rgb(205 24 123 / 0.2); }
+}
 .notch-panel {
   --ink: #2B0F2C; --ink-soft: #46304a; --accent-strong: #2B0F2C; --line: rgb(43 15 44 / 0.25);
   color: var(--ink);
@@ -321,6 +328,9 @@ a.tile:hover { background: var(--tile-bg, var(--fill-cream)); filter: brightness
     linear-gradient(90deg, var(--tone) 35%, transparent 85%),
     radial-gradient(circle, var(--dots) 30%, transparent 32%) 0 0 / 14px 14px,
     var(--tone);
+}
+@media (max-width: 47.99rem) {
+  .notch-panel { background-image: linear-gradient(90deg, var(--tone) 55%, transparent 100%), radial-gradient(circle, var(--dots) 30%, transparent 32%); }
 }
 .notch-text { padding: var(--space-l) var(--space-m); }
 @media (min-width: 40rem) { .notch-text { padding: var(--space-xl) var(--tile-pad); } }
