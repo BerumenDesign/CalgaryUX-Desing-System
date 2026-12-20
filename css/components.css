@@ -255,18 +255,18 @@ a.tile:hover { background: var(--tile-bg, var(--fill-cream)); filter: brightness
    hangs over the top right corner on wide ones (the panel is clipped there, so the stack lives outside it).
    It never covers the buttons: the panel gets a minimum height that leaves room above the notch. */
 .notch-media { display: flex; justify-content: center; margin-top: var(--g); }
-@media (max-width: 1099.98px) {
+@media (max-width: 63.99rem) {
   .notch--media { display: flex; flex-direction: column; }
   .notch--media .notch-media { order: -1; position: relative; z-index: 1; margin: 0 0 -1.25rem; }
   .notch--media .notch-text { padding-top: calc(var(--space-l) + 1.25rem); }
 }
-@media (min-width: 40rem) and (max-width: 1099.98px) {
+@media (min-width: 40rem) and (max-width: 63.99rem) {
   .notch--media .notch-text { padding-top: calc(var(--space-xl) + 1.25rem); }
 }
-@media (min-width: 1100px) {
+@media (min-width: 64rem) {
   .notch--media .notch-panel { min-height: 20rem; }
   .notch--media .notch-media {
-    --stack-w: clamp(24rem, calc(24rem + 48vw - 528px), 30rem); /* 24rem at 1100px wide, growing to 30rem at 1300px */
+    --stack-w: clamp(24rem, calc(24rem + 48vw - 528px), 30rem); /* 24rem up to 1100px wide, growing to 30rem at 1300px */
     position: absolute; top: -1.75rem; right: 6%; width: var(--stack-w); margin: 0; z-index: 1;
   }
   /* On wide screens the stack grows to fill the space beside the text. */
@@ -277,12 +277,12 @@ a.tile:hover { background: var(--tile-bg, var(--fill-cream)); filter: brightness
 /* A lone snapshot is larger on wide screens, to fill the space beside the text. The panel is tall enough
    to keep it clear of the buttons, and the text stops about 1rem short of the snapshot's left edge (it sits 6% in
    from the right; the text padding supplies the rest). */
-@media (min-width: 1100px) {
+@media (min-width: 64rem) {
   /* 20rem at 1300px wide, growing to 23rem at 1600px. The panel is that tall plus the snapshot's overhang and the buttons. */
   .notch--media:has(.polaroid:only-child) { --single-w: clamp(20rem, calc(20rem + 16vw - 208px), 23rem); }
   .notch--media .polaroid-stack .polaroid:only-child { --polaroid-w: var(--single-w); }
   .notch--media:has(.polaroid:only-child) .notch-panel { min-height: calc(var(--single-w) + 5.75rem); }
-  .notch--media:has(.polaroid:only-child) .notch-text { max-width: calc(94% - var(--single-w) + 2rem); }
+  .notch--media:has(.polaroid:only-child) .notch-text { max-width: calc(94% - var(--single-w) + 1rem); }
 }
 
 .callout { background: var(--fill-cream); border-radius: var(--radius-tile); padding: var(--space-m) var(--space-l); }
@@ -333,7 +333,12 @@ a.tile:hover { background: var(--tile-bg, var(--fill-cream)); filter: brightness
 .notch-actions li { margin: 0; }
 .notch-actions li .btn { width: 100%; }
 
-@media (min-width: 1100px) {
+/* Just past 64rem the buttons have less room, so the cut-away is wider to keep their labels from crowding. */
+@media (min-width: 64rem) and (max-width: 68.74rem) {
+  .notch { --bw: 58%; }
+}
+
+@media (min-width: 64rem) {
   @supports (clip-path: shape(from 0 0, hline to 10px, arc to 20px 10px of 10px cw, close)) {
     .notch--cut .notch-panel {
       padding-bottom: var(--bh);
