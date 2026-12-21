@@ -268,16 +268,18 @@ a.tile:hover { background: var(--tile-bg, var(--fill-cream)); filter: brightness
   .notch--media .notch-text { padding-top: calc(var(--space-xl) + 1.25rem); }
 }
 @media (min-width: 48rem) {
-  .notch--media .notch-panel { min-height: 20rem; }
+  /* 17rem at 768px wide, growing to 24rem at 1024px and then to 30rem at 1300px */
+  .notch--media { --stack-w: clamp(17rem, calc(17rem + (100vw - 768px) * 0.4375), 24rem); }
+  /* The panel is at least 20rem tall, and tall enough that the stack's lowest print stays clear of the buttons
+     (the stack hangs 1.75rem above the panel; the cut-away takes the bottom 4.5rem). */
+  .notch--media .notch-panel { min-height: max(20rem, calc(var(--stack-w) * 0.54 + 7rem)); }
   .notch--media .notch-media {
-    /* 17rem at 768px wide, growing to 24rem at 1024px and then to 30rem at 1300px */
-    --stack-w: clamp(17rem, calc(17rem + (100vw - 768px) * 0.4375), 24rem);
     /* The stack starts close to the right edge on tablets, leaving the headline room, and settles at 6% by 1024px. */
     position: absolute; top: -1.75rem; right: min(6%, calc(2% + (100vw - 768px) * 0.15)); width: var(--stack-w); margin: 0; z-index: 1;
   }
 }
 @media (min-width: 64rem) {
-  .notch--media .notch-media { --stack-w: clamp(24rem, calc(24rem + 48vw - 528px), 30rem); } /* 24rem up to 1100px wide */
+  .notch--media { --stack-w: clamp(24rem, calc(24rem + 48vw - 528px), 30rem); } /* 24rem up to 1100px wide */
 }
 @media (min-width: 48rem) {
   /* On wide screens the stack grows to fill the space beside the text. */
