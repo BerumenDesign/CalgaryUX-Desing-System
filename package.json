@@ -1,6 +1,6 @@
 {
   "name": "@calgaryux/design-system",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "description": "Calgary UX design system: tokens, CSS components and brand assets shared by the website and marketing materials.",
   "type": "module",
   "repository": {
